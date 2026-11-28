@@ -1,0 +1,118 @@
+<main id="contenu" class="wrap">
+  <nav class="fil" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">›</span><a href="/calculateurs/">Calculateurs</a><span aria-hidden="true">›</span>IMC</nav>
+  <header class="article-tete" style="border:0;padding-bottom:0">
+    <p class="surtitre">Calculateur gratuit</p>
+    <h1>Calcul de l’IMC (indice de masse corporelle)</h1>
+    <p class="chapeau">Ton IMC, la classe de l’OMS qui lui correspond, et la fourchette de poids qui donne un IMC de 18,5 à 24,9 pour ta taille. La formule est la même pour une femme et pour un homme adultes. Le calcul se fait dans ton navigateur : rien n’est envoyé.</p>
+  </header>
+
+  <div class="outil">
+    <form class="carte" id="calc" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="poids">Poids (kg)</label><input id="poids" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="70"></div>
+        <div class="champ"><label for="taille">Taille (cm)</label><input id="taille" type="number" inputmode="numeric" min="120" max="230" placeholder="175"></div>
+      </div>
+    </form>
+
+    <div class="carte resultat" aria-live="polite" aria-labelledby="res-t">
+      <p class="surtitre" id="res-t">Ton IMC</p>
+      <div class="grand"><span id="total" data-flottant="IMC">—</span><small>kg/m²</small></div>
+      <p id="message" style="margin:14px 0 0">Renseigne ton poids et ta taille pour voir le résultat.</p>
+      <div id="sortie" hidden>
+        <div class="sous">
+          <div><b id="s-classe">—</b><span>classe de l’OMS (adulte)</span></div>
+          <div><b id="s-fourchette">—</b><span>poids pour un IMC de 18,5 à 24,9</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="article" style="grid-template-columns:minmax(0,1fr);padding-top:56px">
+    <div class="corps">
+      <h2>La formule de l’IMC</h2>
+      <p class="formule"><code>IMC = poids (kg) ÷ taille (m)²</code></p>
+      <div class="calcul" role="group" aria-label="Exemples">
+        <div class="titre">Exemples</div>
+        <div class="ligne"><span>70 kg, 1,75 m : 70 ÷ (1,75 × 1,75)</span><b>22,9</b></div>
+        <div class="ligne"><span>60 kg, 1,65 m : 60 ÷ (1,65 × 1,65)</span><b>22,0</b></div>
+        <div class="ligne"><span>85 kg, 1,70 m : 85 ÷ (1,70 × 1,70)</span><b>29,4</b></div>
+      </div>
+
+      <h2>Interpréter son IMC : les classes de l’OMS</h2>
+      <div class="tableau">
+        <table>
+          <caption>Classification de l’IMC chez l’adulte (Organisation mondiale de la santé)</caption>
+          <thead><tr><th scope="col">IMC</th><th scope="col">Classe</th></tr></thead>
+          <tbody>
+            <tr><td>Moins de 18,5</td><td>Insuffisance pondérale (maigreur)</td></tr>
+            <tr><td>18,5 à 24,9</td><td>Corpulence normale</td></tr>
+            <tr><td>25 à 29,9</td><td>Surpoids</td></tr>
+            <tr><td>30 à 34,9</td><td>Obésité modérée (classe I)</td></tr>
+            <tr><td>35 à 39,9</td><td>Obésité sévère (classe II)</td></tr>
+            <tr><td>40 et plus</td><td>Obésité massive (classe III)</td></tr>
+          </tbody>
+        </table>
+        <p class="source">Ces seuils valent pour les adultes de 18 ans et plus. Pour 1,75 m, un IMC de 18,5 à 24,9 correspond à un poids de 56,7 à 76,3 kg.</p>
+      </div>
+
+      <h2>Calcul de l’IMC pour une femme</h2>
+      <p>La formule et les seuils sont les mêmes pour les femmes et pour les hommes adultes : il n’existe pas d’« IMC femme » à part. Ce qui change, c’est ce que l’IMC recouvre : à IMC égal, une femme a en moyenne plus de masse grasse qu’un homme. L’IMC ne s’utilise pas pendant la grossesse, où la prise de poids est suivie autrement.</p>
+
+      <h2>Ce que l’IMC ne voit pas</h2>
+      <div class="inconnu">
+        <p><strong>Il ne distingue pas le muscle de la graisse.</strong> Une personne très musclée peut avoir un IMC de 27 sans excès de graisse. À l’inverse, une personne âgée peut avoir un IMC normal avec peu de muscle.</p>
+        <p><strong>Il ne dit pas où se trouve la graisse.</strong> Le tour de taille complète l’IMC : un tour de taille élevé signale un risque même quand l’IMC est normal.</p>
+        <p><strong>Les seuils ne valent pas pour tout le monde.</strong> Ils ne s’appliquent pas aux enfants ni aux adolescents, suivis avec les courbes de corpulence du carnet de santé. L’OMS a aussi relevé que, dans les populations asiatiques, le risque augmente à un IMC plus bas.</p>
+        <p style="margin:0"><strong>C’est un outil de repérage, pas un diagnostic.</strong> Un IMC hors de la zone 18,5 à 24,9 est une raison d’en parler à un professionnel de santé, pas un verdict.</p>
+      </div>
+
+      <h2>Et après l’IMC ?</h2>
+      <p>L’IMC dit où tu te situes, pas combien manger. Pour ça, il faut ta dépense : le <a href="/calcul-tdee.html">calculateur de dépense journalière</a> l’estime avec ton âge, ton sexe et ton activité, et le guide <a href="/deficit-calorique.html">déficit calorique</a> explique combien retirer pour perdre du poids à un rythme tenable. Pour des exemples chiffrés : <a href="/combien-de-calories-par-jour.html">combien de calories par jour ?</a></p>
+
+      <div class="appel-contexte">
+        <div><strong>De l’IMC à ton objectif de calories</strong><p>Basal calcule tes besoins à partir de ton profil, puis les corrige chaque semaine avec tes repas et tes pesées. Le suivi est gratuit, sans publicité et sans compte. Le détail est sur la page <a href="/methode.html#depense">Méthode</a>.</p></div>
+        <a class="bouton vif" href="/#telecharger">Télécharger</a>
+      </div>
+
+      <h2>Sources</h2>
+      <ol class="sources">
+        <li>Organisation mondiale de la santé. <i>Obesity: preventing and managing the global epidemic</i>. Rapport technique n° 894, 2000.</li>
+        <li>WHO Expert Consultation. Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies. <i>The Lancet</i>, 2004 ; 363 : 157-163.</li>
+      </ol>
+    </div>
+  </div>
+
+  <aside class="note-page">
+    <p>Cet outil est informatif. Basal n’est pas un dispositif médical et ne remplace pas l’avis d’un professionnel de santé.</p>
+  </aside>
+</main>
+<script>
+// IMC = poids / taille² ; classes de l'OMS (TRS 894). Exemples épinglés dans la page : 22,9 ; 22,0 ; 29,4.
+(function () {
+  var CLASSES = [[18.5, 'Insuffisance pondérale'], [25, 'Corpulence normale'], [30, 'Surpoids'], [35, 'Obésité modérée'], [40, 'Obésité sévère'], [Infinity, 'Obésité massive']];
+  var val = function (id) { var v = document.getElementById(id).value.replace(',', '.'); return v === '' ? null : +v; };
+  var ecrire = function (id, t) { document.getElementById(id).textContent = t; };
+  var dec = function (x) { return x.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+
+  function calculer() {
+    var poids = val('poids'), taille = val('taille');
+    var sortie = document.getElementById('sortie'), message = document.getElementById('message');
+    if (poids === null || taille === null || poids < 30 || poids > 300 || taille < 120 || taille > 230) {
+      ecrire('total', '—'); sortie.hidden = true; message.hidden = false;
+      message.textContent = poids === null || taille === null
+        ? 'Renseigne ton poids et ta taille pour voir le résultat.'
+        : 'Vérifie les valeurs : poids de 30 à 300 kg, taille de 120 à 230 cm.';
+      return;
+    }
+    var m2 = Math.pow(taille / 100, 2);
+    var imc = Math.round(poids / m2 * 10) / 10;
+    var classe = CLASSES.find(function (c) { return imc < c[0]; })[1];
+    message.hidden = true; sortie.hidden = false;
+    ecrire('total', dec(imc));
+    ecrire('s-classe', classe);
+    ecrire('s-fourchette', dec(18.5 * m2) + ' à ' + dec(24.9 * m2) + ' kg');
+  }
+  document.getElementById('calc').addEventListener('input', calculer);
+  document.getElementById('calc').addEventListener('change', calculer);
+})();
+</script>
