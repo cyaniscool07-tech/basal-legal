@@ -116,7 +116,8 @@ p { margin: 0 0 1em; }
 .note-stores span { color: #fb923c; }
 .note-stores a { color: #fb923c; }
 .offre-stores { justify-content: center; margin-top: 32px; }
-.anneau-fond { position: absolute; right: -160px; top: -120px; width: 620px; opacity: 0.16; pointer-events: none; }
+.anneau-fond { position: absolute; right: -140px; top: -60px; width: 620px; height: auto; opacity: 0.16; pointer-events: none; }
+@media (max-width: 700px) { .anneau-fond { width: 260px; right: -70px; top: 12px; opacity: 0.12; } }
 .nuit > .wrap { position: relative; z-index: 1; }
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 72px 20px 0; }
 .hero .chapeau { font-size: 1.2rem; line-height: 1.55; max-width: 34em; color: var(--nuit-texte-2); margin: 22px 0 28px; }
