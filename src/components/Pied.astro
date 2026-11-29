@@ -121,7 +121,7 @@ const colonnes = lang === 'es'
     )}
     <div class="pied-grille">
       <div>
-        <a class="logo" href={fr ? '/' : `/${lang}/`} aria-label={x ? x.accueil : fr ? 'Basal, accueil' : 'Basal, home'}><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#f97316" stroke-width="9" stroke-linecap="round" stroke-dasharray="103 29" transform="rotate(-115 32 32)"/></svg>Basal</a>
+        <a class="logo" href={fr ? '/' : `/${lang}/`} aria-label={x ? x.accueil : fr ? 'Basal, accueil' : 'Basal, home'}><img src="/img/basi-logo.png" width="24" height="24" alt="" style="display:block">Basal</a>
         {x ? <p style="margin-top:14px">{x.desc} <a href="mailto:contact@basal-app.fr">contact@basal-app.fr</a>.</p> : fr
           ? <p style="margin-top:14px">Suivi nutritionnel, poids, métabolisme et musculation. Édité par Théo Serrano, entrepreneur individuel, sous le nom commercial Basal : <a href="mailto:contact@basal-app.fr">contact@basal-app.fr</a>.</p>
           : <p style="margin-top:14px">Nutrition, weight, metabolism and strength tracking. Published by Théo Serrano, sole trader, trading as Basal: <a href="mailto:contact@basal-app.fr">contact@basal-app.fr</a>.</p>}
