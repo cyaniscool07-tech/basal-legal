@@ -31,8 +31,9 @@ const rubriques: Record<string, string[]> = {
     '/alternative-myfitnesspal', '/compteur-calories-gratuit', '/appli-calories-sans-compte',
     '/application-musculation-gratuite', '/alternative-yazio', '/alternative-foodvisor', '/calcul-calories-repas',
     '/calories-steak-hache', '/proteines-filet-mignon-porc', '/quantite-pesto-pates',
-    '/calories-oeuf', '/calories-banane', '/jeune-intermittent', '/combien-de-pas-par-jour'],
-  '/calculateurs/': ['/calcul-tdee', '/calcul-macros', '/calcul-depense-reelle', '/calcul-proteines', '/calcul-1rm', '/calcul-imc'],
+    '/calories-oeuf', '/calories-banane', '/jeune-intermittent', '/combien-de-pas-par-jour',
+    '/pourquoi-je-ne-perds-pas-de-poids', '/pourquoi-j-ai-toujours-faim', '/calories-pour-perdre-1-kg', '/menopause-perte-de-poids'],
+  '/calculateurs/': ['/calcul-tdee', '/calcul-macros', '/calcul-depense-reelle', '/calcul-proteines', '/calcul-1rm', '/calcul-imc', '/combien-de-temps-pour-perdre-du-poids'],
 };
 // Une page de rubrique (recette, guide…) marque sa rubrique : même dossier, dans toutes les langues.
 const dansRubrique = (href: string) => href.endsWith('/') && href !== '/' && chemin.startsWith(href) && chemin !== href.replace(/\/$/, '/');
