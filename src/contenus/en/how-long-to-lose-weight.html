@@ -1,0 +1,155 @@
+<main id="contenu" class="wrap">
+  <nav class="fil" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">›</span><a href="/en/calculators/">Calculators</a><span aria-hidden="true">›</span>How long to lose weight</nav>
+  <header class="article-tete" style="border:0;padding-bottom:0">
+    <p class="surtitre">Free calculator</p>
+    <h1>How long does it take to lose weight? The maths for your pace</h1>
+    <p class="chapeau">Enter your weight and how many kilos you want to lose: the calculator gives the number of weeks at a pace of 0.5%, 0.75% or 1% of your body weight per week, the most widely used benchmarks for losing fat without losing too much muscle. The calculation runs in your browser: nothing is sent.</p>
+  </header>
+
+  <div class="outil">
+    <form class="carte" id="calc" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="poids">Current weight (kg)</label><input id="poids" type="number" inputmode="decimal" step="0.1" min="35" max="300" placeholder="80"></div>
+        <div class="champ"><label for="perte">Kilos to lose</label><input id="perte" type="number" inputmode="decimal" step="0.5" min="1" max="150" placeholder="10"></div>
+        <div class="champ"><label for="rythme">Weekly pace</label><select id="rythme"><option value="0.005">0.5%</option><option value="0.0075" selected>0.75%</option><option value="0.01">1%</option></select></div>
+      </div>
+    </form>
+    <div class="carte resultat" aria-live="polite" aria-labelledby="res-t">
+      <p class="surtitre" id="res-t">Estimated time</p>
+      <div class="grand"><span id="total" data-flottant="Time">—</span><small>weeks</small></div>
+      <p id="message" style="margin:14px 0 0">Enter your weight and the kilos to lose to see the result.</p>
+      <div id="sortie" hidden>
+        <div class="sous">
+          <div><b id="s-mois">—</b><span>that is about</span></div>
+          <div><b id="s-debut">—</b><span>loss in week 1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="article" style="grid-template-columns:minmax(0,1fr);padding-top:56px">
+    <div class="corps">
+      <h2>The calculation</h2>
+      <p>Each week you lose a fixed percentage of your <em>current</em> weight. As your weight falls, the weekly loss falls too: this is more realistic than a fixed number of kilos per week.</p>
+      <p class="formule"><code>next week’s weight = weight × (1 − pace)</code></p>
+      <div class="calcul" role="group" aria-label="Examples">
+        <div class="titre">Examples (weeks, at 0.5% / 0.75% / 1% per week)</div>
+        <div class="ligne"><span>80 kg, lose 10 kg</span><b>27 / 18 / 14</b></div><div class="ligne"><span>70 kg, lose 5 kg</span><b>15 / 10 / 8</b></div><div class="ligne"><span>90 kg, lose 20 kg</span><b>51 / 34 / 26</b></div>
+      </div>
+
+      <h2>How long to lose 10 kg?</h2>
+      <p>For someone weighing 80 kg, allow about <strong>14 to 27 weeks</strong>, or three to six months, depending on the pace. At 100 kg it is quicker, because 1% of 100 kg is 1 kg a week; at 65 kg it takes longer. These times assume the deficit is kept on average, weekends included.</p>
+
+      <h2>Is losing 5 kg in a month possible?</h2>
+      <p>For someone weighing 70 kg, losing 5 kg in four weeks takes about <strong>1.8% of body weight per week</strong>, almost double the fast pace. Some of it can come quickly at first: cutting carbs and salt makes the body shed water and glycogen, sometimes 1 to 2 kg in the first week. But that is not fat, and it comes back as soon as eating returns to normal.</p><p>For 5 kg of real loss, allow <strong>8 to 15 weeks</strong> at 70 kg. A more aggressive pace increases hunger, tiredness and the share of muscle lost.</p>
+
+      <h2>How many kilos can you lose in a month?</h2>
+      <div class="tableau">
+        <table>
+          <caption>Loss over 4 weeks by starting weight and pace</caption>
+          <thead><tr><th scope="col">Starting weight</th><th scope="col">0.5%/wk</th><th scope="col">0.75%/wk</th><th scope="col">1%/wk</th></tr></thead>
+          <tbody><tr><td>60 kg</td><td>1.2 kg</td><td>1.8 kg</td><td>2.4 kg</td></tr><tr><td>80 kg</td><td>1.6 kg</td><td>2.4 kg</td><td>3.2 kg</td></tr><tr><td>100 kg</td><td>2.0 kg</td><td>3.0 kg</td><td>3.9 kg</td></tr></tbody>
+        </table>
+        <p class="source">Expected fat loss, excluding water. The first weeks often show more on the scale because of water.</p>
+      </div>
+
+      <h2>Which pace to choose?</h2>
+      <ul><li><strong>0.5% per week</strong>: the easiest to keep, suited if you have little to lose or if you lift and want to keep your strength.</li><li><strong>0.75%</strong>: a good compromise for most people.</li><li><strong>1%</strong>: possible with a lot of weight to lose, but hunger and tiredness increase; protein and strength training become important to limit muscle loss.</li></ul>
+      <p>To turn this pace into calories: 0.5 kg of fat a week corresponds to a deficit of about 550 kcal a day. The details are in the guide <a href="/en/calories-to-lose-1-kg.html">calories to lose 1 kg</a>.</p>
+
+      <h2>What the calculator does not know</h2>
+      <div class="inconnu">
+        <p><strong>Your real expenditure.</strong> The pace assumes your deficit is the one you think it is. If your expenditure is overestimated, loss will be slower.</p><p><strong>Breaks.</strong> Holidays, celebrations or a deliberate break at maintenance lengthen the timeline, without spoiling anything.</p><p style="margin:0"><strong>The slowdown towards the end.</strong> As you lose weight you burn a little less, and the same intake gives a smaller deficit. You need to adjust your target along the way.</p>
+      </div>
+
+      <div class="appel-contexte">
+        <div><strong>A pace, then a measurement</strong><p>In Basal you choose your goal and your pace; the app works out your calories, then corrects them every week with your real weigh-ins. Free, ad-free and no account needed. The details are on the <a href="/en/method.html#objectif">Method</a> page.</p></div>
+        <a class="bouton vif" href="/en/#download">Download</a>
+      </div>
+
+      <h2>Sources</h2>
+      <ol class="sources"><li>Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. <i>Journal of the International Society of Sports Nutrition</i>, 2014; 11: 20.</li><li>Hall KD et al. Quantification of the effect of energy imbalance on bodyweight. <i>The Lancet</i>, 2011; 378: 826-837.</li></ol>
+    </div>
+  </div>
+
+  <aside class="note-page">
+    <p>This tool is for information only. Basal is not a medical device and does not replace advice from a health professional.</p>
+  </aside>
+</main>
+
+<script>
+// Perte géométrique : chaque semaine, rythme × poids du moment. Exemples épinglés : 80/10 → 27/18/14 ; 70/5 → 15/10/8 ; 90/20 → 51/34/26.
+(function () {
+  var val = function (id) { var v = document.getElementById(id).value.replace(',', '.'); return v === '' ? null : +v; };
+  var ecrire = function (id, t) { document.getElementById(id).textContent = t; };
+  var dec = function (x) { return x.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+
+  function calculer() {
+    var poids = val('poids'), perte = val('perte'), r = +document.getElementById('rythme').value;
+    var sortie = document.getElementById('sortie'), message = document.getElementById('message');
+    if (poids === null || perte === null || poids < 35 || poids > 300 || perte < 1 || perte >= poids - 30) {
+      ecrire('total', '—'); sortie.hidden = true; message.hidden = false;
+      message.textContent = poids === null || perte === null
+        ? 'Enter your weight and the kilos to lose to see the result.'
+        : 'Check the values: weight from 35 to 300 kg, at least 1 kg to lose, and a target weight above 30 kg.';
+      return;
+    }
+    var cible = poids - perte, x = poids, n = 0;
+    while (x > cible + 1e-9) { x -= x * r; n++; }
+    message.hidden = true; sortie.hidden = false;
+    ecrire('total', String(n));
+    ecrire('s-mois', dec(n / 4.345) + ' months');
+    ecrire('s-debut', dec(poids * r) + ' kg');
+  }
+  document.getElementById('calc').addEventListener('input', calculer);
+  document.getElementById('calc').addEventListener('change', calculer);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "How long does it take to lose weight? The maths for your pace",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "url": "https://basal-app.fr/en/how-long-to-lose-weight.html",
+  "inLanguage": "en",
+  "description": "How long does it take to lose 5, 10 or 20 kg? Free calculator at 0.5%, 0.75% or 1% of body weight per week, with the maths and examples. Nothing is sent.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "publisher": {
+    "@id": "https://basal-app.fr/#organisation"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://basal-app.fr/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://basal-app.fr/en/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How long to lose weight",
+      "item": "https://basal-app.fr/en/how-long-to-lose-weight.html"
+    }
+  ]
+}
+</script>

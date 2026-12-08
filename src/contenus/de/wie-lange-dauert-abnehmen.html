@@ -1,0 +1,155 @@
+<main id="contenu" class="wrap">
+  <nav class="fil" aria-label="Brotkrümelnavigation"><a href="/de/">Startseite</a><span aria-hidden="true">›</span><a href="/de/rechner/">Rechner</a><span aria-hidden="true">›</span>Wie lange dauert Abnehmen</nav>
+  <header class="article-tete" style="border:0;padding-bottom:0">
+    <p class="surtitre">Kostenloser Rechner</p>
+    <h1>Wie lange dauert es, abzunehmen? Die Rechnung für dein Tempo</h1>
+    <p class="chapeau">Gib dein Gewicht ein und wie viele Kilo du abnehmen willst: Der Rechner nennt die Anzahl der Wochen bei einem Tempo von 0,5 %, 0,75 % oder 1 % deines Körpergewichts pro Woche, den gängigsten Richtwerten, um Fett zu verlieren, ohne zu viel Muskulatur einzubüßen. Die Rechnung läuft in deinem Browser: Es wird nichts gesendet.</p>
+  </header>
+
+  <div class="outil">
+    <form class="carte" id="calc" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="poids">Aktuelles Gewicht (kg)</label><input id="poids" type="number" inputmode="decimal" step="0.1" min="35" max="300" placeholder="80"></div>
+        <div class="champ"><label for="perte">Abzunehmende Kilo</label><input id="perte" type="number" inputmode="decimal" step="0.5" min="1" max="150" placeholder="10"></div>
+        <div class="champ"><label for="rythme">Tempo pro Woche</label><select id="rythme"><option value="0.005">0,5 %</option><option value="0.0075" selected>0,75 %</option><option value="0.01">1 %</option></select></div>
+      </div>
+    </form>
+    <div class="carte resultat" aria-live="polite" aria-labelledby="res-t">
+      <p class="surtitre" id="res-t">Geschätzte Dauer</p>
+      <div class="grand"><span id="total" data-flottant="Dauer">—</span><small>Wochen</small></div>
+      <p id="message" style="margin:14px 0 0">Gib dein Gewicht und die abzunehmenden Kilo ein, um das Ergebnis zu sehen.</p>
+      <div id="sortie" hidden>
+        <div class="sous">
+          <div><b id="s-mois">—</b><span>also etwa</span></div>
+          <div><b id="s-debut">—</b><span>Verlust in Woche 1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="article" style="grid-template-columns:minmax(0,1fr);padding-top:56px">
+    <div class="corps">
+      <h2>Die Rechnung</h2>
+      <p>Jede Woche verlierst du einen festen Prozentsatz deines <em>aktuellen</em> Gewichts. Da dein Gewicht sinkt, sinkt auch der wöchentliche Verlust: Das ist realistischer als eine feste Zahl Kilo pro Woche.</p>
+      <p class="formule"><code>Gewicht der nächsten Woche = Gewicht × (1 − Tempo)</code></p>
+      <div class="calcul" role="group" aria-label="Beispiele">
+        <div class="titre">Beispiele (Wochen, bei 0,5 % / 0,75 % / 1 % pro Woche)</div>
+        <div class="ligne"><span>80 kg, 10 kg abnehmen</span><b>27 / 18 / 14</b></div><div class="ligne"><span>70 kg, 5 kg abnehmen</span><b>15 / 10 / 8</b></div><div class="ligne"><span>90 kg, 20 kg abnehmen</span><b>51 / 34 / 26</b></div>
+      </div>
+
+      <h2>Wie lange dauert es, 10 kg abzunehmen?</h2>
+      <p>Bei 80 kg solltest du je nach Tempo mit etwa <strong>14 bis 27 Wochen</strong> rechnen, also drei bis sechs Monaten. Bei 100 kg geht es schneller, weil 1 % von 100 kg ein Kilo pro Woche ist; bei 65 kg dauert es länger. Diese Zeiten setzen voraus, dass das Defizit im Schnitt gehalten wird, Wochenenden eingeschlossen.</p>
+
+      <h2>Ist es möglich, 5 kg in einem Monat abzunehmen?</h2>
+      <p>Bei 70 kg erfordern 5 kg in vier Wochen etwa <strong>1,8 % des Körpergewichts pro Woche</strong>, fast das Doppelte des schnellen Tempos. Ein Teil kann anfangs schnell kommen: Wer Kohlenhydrate und Salz reduziert, verliert Wasser und Glykogen, manchmal 1 bis 2 kg in der ersten Woche. Das ist aber kein Fett, und es kommt zurück, sobald die Ernährung wieder normal ist.</p><p>Für 5 kg echten Verlust rechne bei 70 kg eher mit <strong>8 bis 15 Wochen</strong>. Ein aggressiveres Tempo steigert Hunger, Müdigkeit und den Anteil verlorener Muskulatur.</p>
+
+      <h2>Wie viele Kilo kann man in einem Monat abnehmen?</h2>
+      <div class="tableau">
+        <table>
+          <caption>Verlust über 4 Wochen nach Startgewicht und Tempo</caption>
+          <thead><tr><th scope="col">Startgewicht</th><th scope="col">0,5 %/Wo.</th><th scope="col">0,75 %/Wo.</th><th scope="col">1 %/Wo.</th></tr></thead>
+          <tbody><tr><td>60 kg</td><td>1,2 kg</td><td>1,8 kg</td><td>2,4 kg</td></tr><tr><td>80 kg</td><td>1,6 kg</td><td>2,4 kg</td><td>3,2 kg</td></tr><tr><td>100 kg</td><td>2,0 kg</td><td>3,0 kg</td><td>3,9 kg</td></tr></tbody>
+        </table>
+        <p class="source">Erwarteter Fettverlust ohne Wasser. In den ersten Wochen zeigt die Waage wegen des Wassers oft mehr.</p>
+      </div>
+
+      <h2>Welches Tempo wählen?</h2>
+      <ul><li><strong>0,5 % pro Woche</strong>: am leichtesten durchzuhalten, passend, wenn du wenig abnehmen willst oder Krafttraining machst und deine Gewichte halten willst.</li><li><strong>0,75 %</strong>: ein guter Kompromiss für die meisten.</li><li><strong>1 %</strong>: möglich, wenn du viel abnehmen willst, aber Hunger und Müdigkeit nehmen zu; Protein und Krafttraining werden wichtig, um den Muskelabbau zu begrenzen.</li></ul>
+      <p>Um dieses Tempo in Kalorien umzurechnen: 0,5 kg Fett pro Woche entsprechen einem Defizit von etwa 550 kcal pro Tag. Die Einzelheiten stehen im Ratgeber <a href="/de/kalorien-fuer-1-kg-abnehmen.html">Kalorien für 1 kg abnehmen</a>.</p>
+
+      <h2>Was der Rechner nicht weiß</h2>
+      <div class="inconnu">
+        <p><strong>Deinen tatsächlichen Verbrauch.</strong> Das Tempo setzt voraus, dass dein Defizit dem entspricht, was du glaubst. Ist dein Verbrauch überschätzt, geht der Verlust langsamer.</p><p><strong>Pausen.</strong> Urlaub, Feiertage oder eine bewusste Pause auf Erhaltungsniveau verlängern die Dauer, ohne etwas zu verderben.</p><p style="margin:0"><strong>Die Verlangsamung gegen Ende.</strong> Wenn du abnimmst, verbrauchst du etwas weniger, und dieselbe Zufuhr ergibt ein kleineres Defizit. Du musst dein Ziel unterwegs anpassen.</p>
+      </div>
+
+      <div class="appel-contexte">
+        <div><strong>Ein Tempo, dann eine Messung</strong><p>In Basal wählst du dein Ziel und dein Tempo; die App berechnet deine Kalorien und korrigiert sie jede Woche mit deinen echten Wiegungen. Kostenlos, werbefrei und ohne Konto. Die Einzelheiten stehen auf der Seite <a href="/de/methode.html#objectif">Methode</a>.</p></div>
+        <a class="bouton vif" href="/de/#download">Herunterladen</a>
+      </div>
+
+      <h2>Quellen</h2>
+      <ol class="sources"><li>Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. <i>Journal of the International Society of Sports Nutrition</i>, 2014; 11: 20.</li><li>Hall KD et al. Quantification of the effect of energy imbalance on bodyweight. <i>The Lancet</i>, 2011; 378: 826-837.</li></ol>
+    </div>
+  </div>
+
+  <aside class="note-page">
+    <p>Dieses Tool dient nur der Information. Basal ist kein Medizinprodukt und ersetzt nicht den Rat medizinischen Fachpersonals.</p>
+  </aside>
+</main>
+
+<script>
+// Perte géométrique : chaque semaine, rythme × poids du moment. Exemples épinglés : 80/10 → 27/18/14 ; 70/5 → 15/10/8 ; 90/20 → 51/34/26.
+(function () {
+  var val = function (id) { var v = document.getElementById(id).value.replace(',', '.'); return v === '' ? null : +v; };
+  var ecrire = function (id, t) { document.getElementById(id).textContent = t; };
+  var dec = function (x) { return x.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+
+  function calculer() {
+    var poids = val('poids'), perte = val('perte'), r = +document.getElementById('rythme').value;
+    var sortie = document.getElementById('sortie'), message = document.getElementById('message');
+    if (poids === null || perte === null || poids < 35 || poids > 300 || perte < 1 || perte >= poids - 30) {
+      ecrire('total', '—'); sortie.hidden = true; message.hidden = false;
+      message.textContent = poids === null || perte === null
+        ? 'Gib dein Gewicht und die abzunehmenden Kilo ein, um das Ergebnis zu sehen.'
+        : 'Prüfe die Werte: Gewicht von 35 bis 300 kg, mindestens 1 kg abzunehmen und ein Zielgewicht über 30 kg.';
+      return;
+    }
+    var cible = poids - perte, x = poids, n = 0;
+    while (x > cible + 1e-9) { x -= x * r; n++; }
+    message.hidden = true; sortie.hidden = false;
+    ecrire('total', String(n));
+    ecrire('s-mois', dec(n / 4.345) + ' Monate');
+    ecrire('s-debut', dec(poids * r) + ' kg');
+  }
+  document.getElementById('calc').addEventListener('input', calculer);
+  document.getElementById('calc').addEventListener('change', calculer);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wie lange dauert es, abzunehmen? Die Rechnung für dein Tempo",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "url": "https://basal-app.fr/de/wie-lange-dauert-abnehmen.html",
+  "inLanguage": "de",
+  "description": "Wie lange dauert es, 5, 10 oder 20 kg abzunehmen? Kostenloser Rechner bei 0,5 %, 0,75 % oder 1 % des Gewichts pro Woche, mit Rechnung und Beispielen.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "publisher": {
+    "@id": "https://basal-app.fr/#organisation"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://basal-app.fr/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rechner",
+      "item": "https://basal-app.fr/de/rechner/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Wie lange dauert Abnehmen",
+      "item": "https://basal-app.fr/de/wie-lange-dauert-abnehmen.html"
+    }
+  ]
+}
+</script>

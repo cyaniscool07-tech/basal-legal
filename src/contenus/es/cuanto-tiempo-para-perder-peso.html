@@ -1,0 +1,155 @@
+<main id="contenu" class="wrap">
+  <nav class="fil" aria-label="Ruta de navegación"><a href="/es/">Inicio</a><span aria-hidden="true">›</span><a href="/es/calculadoras/">Calculadoras</a><span aria-hidden="true">›</span>Cuánto tiempo para perder peso</nav>
+  <header class="article-tete" style="border:0;padding-bottom:0">
+    <p class="surtitre">Calculadora gratuita</p>
+    <h1>¿Cuánto tiempo se tarda en perder peso? El cálculo según tu ritmo</h1>
+    <p class="chapeau">Indica tu peso y cuántos kilos quieres perder: la calculadora da el número de semanas a un ritmo del 0,5 %, 0,75 % o 1 % de tu peso por semana, las referencias más usadas para perder grasa sin perder demasiado músculo. El cálculo se hace en tu navegador: no se envía nada.</p>
+  </header>
+
+  <div class="outil">
+    <form class="carte" id="calc" novalidate>
+      <div class="champs">
+        <div class="champ"><label for="poids">Peso actual (kg)</label><input id="poids" type="number" inputmode="decimal" step="0.1" min="35" max="300" placeholder="80"></div>
+        <div class="champ"><label for="perte">Kilos a perder</label><input id="perte" type="number" inputmode="decimal" step="0.5" min="1" max="150" placeholder="10"></div>
+        <div class="champ"><label for="rythme">Ritmo semanal</label><select id="rythme"><option value="0.005">0,5 %</option><option value="0.0075" selected>0,75 %</option><option value="0.01">1 %</option></select></div>
+      </div>
+    </form>
+    <div class="carte resultat" aria-live="polite" aria-labelledby="res-t">
+      <p class="surtitre" id="res-t">Duración estimada</p>
+      <div class="grand"><span id="total" data-flottant="Duración">—</span><small>semanas</small></div>
+      <p id="message" style="margin:14px 0 0">Indica tu peso y los kilos a perder para ver el resultado.</p>
+      <div id="sortie" hidden>
+        <div class="sous">
+          <div><b id="s-mois">—</b><span>es decir, unos</span></div>
+          <div><b id="s-debut">—</b><span>pérdida la 1.ª semana</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="article" style="grid-template-columns:minmax(0,1fr);padding-top:56px">
+    <div class="corps">
+      <h2>El cálculo</h2>
+      <p>Cada semana pierdes un porcentaje fijo de tu peso <em>del momento</em>. Como tu peso baja, la pérdida semanal también baja: es más realista que un número fijo de kilos por semana.</p>
+      <p class="formule"><code>peso de la semana siguiente = peso × (1 − ritmo)</code></p>
+      <div class="calcul" role="group" aria-label="Ejemplos">
+        <div class="titre">Ejemplos (semanas, al 0,5 % / 0,75 % / 1 % por semana)</div>
+        <div class="ligne"><span>80 kg, perder 10 kg</span><b>27 / 18 / 14</b></div><div class="ligne"><span>70 kg, perder 5 kg</span><b>15 / 10 / 8</b></div><div class="ligne"><span>90 kg, perder 20 kg</span><b>51 / 34 / 26</b></div>
+      </div>
+
+      <h2>¿Cuánto tiempo para perder 10 kg?</h2>
+      <p>Para una persona de 80 kg, cuenta con unas <strong>14 a 27 semanas</strong>, es decir, de tres a seis meses, según el ritmo elegido. Con 100 kg es más corto, porque el 1 % de 100 kg es 1 kg por semana; con 65 kg es más largo. Estas duraciones suponen un déficit mantenido de media, fines de semana incluidos.</p>
+
+      <h2>¿Es posible perder 5 kg en un mes?</h2>
+      <p>Para una persona de 70 kg, perder 5 kg en cuatro semanas exige alrededor de un <strong>1,8 % del peso por semana</strong>, casi el doble del ritmo rápido. Una parte puede llegar rápido al principio: al reducir hidratos y sal, el cuerpo suelta agua y glucógeno, a veces 1 a 2 kg la primera semana. Pero no es grasa, y vuelve en cuanto la alimentación vuelve a la normalidad.</p><p>Para 5 kg de pérdida real, cuenta más bien con <strong>8 a 15 semanas</strong> a 70 kg. Un ritmo más agresivo aumenta el hambre, el cansancio y la parte de músculo perdida.</p>
+
+      <h2>¿Cuántos kilos se pueden perder en un mes?</h2>
+      <div class="tableau">
+        <table>
+          <caption>Pérdida en 4 semanas según el peso inicial y el ritmo</caption>
+          <thead><tr><th scope="col">Peso inicial</th><th scope="col">0,5 %/sem.</th><th scope="col">0,75 %/sem.</th><th scope="col">1 %/sem.</th></tr></thead>
+          <tbody><tr><td>60 kg</td><td>1,2 kg</td><td>1,8 kg</td><td>2,4 kg</td></tr><tr><td>80 kg</td><td>1,6 kg</td><td>2,4 kg</td><td>3,2 kg</td></tr><tr><td>100 kg</td><td>2,0 kg</td><td>3,0 kg</td><td>3,9 kg</td></tr></tbody>
+        </table>
+        <p class="source">Pérdida de grasa esperada, sin contar el agua. Las primeras semanas suelen marcar más en la báscula, por el agua.</p>
+      </div>
+
+      <h2>¿Qué ritmo elegir?</h2>
+      <ul><li><strong>0,5 % por semana</strong>: el más fácil de mantener, adecuado si tienes poco que perder o si haces pesas y quieres mantener tus cargas.</li><li><strong>0,75 %</strong>: un buen equilibrio para la mayoría.</li><li><strong>1 %</strong>: posible con mucho peso que perder, pero aumentan el hambre y el cansancio; las proteínas y el entrenamiento de fuerza se vuelven importantes para limitar la pérdida de músculo.</li></ul>
+      <p>Para convertir este ritmo en calorías: 0,5 kg de grasa por semana corresponde a un déficit de unas 550 kcal al día. El detalle está en la guía <a href="/es/calorias-para-perder-1-kg.html">calorías para perder 1 kg</a>.</p>
+
+      <h2>Lo que la calculadora no sabe</h2>
+      <div class="inconnu">
+        <p><strong>Tu gasto real.</strong> El ritmo supone que tu déficit es el que crees. Si tu gasto está sobrestimado, la pérdida será más lenta.</p><p><strong>Las pausas.</strong> Las vacaciones, las fiestas o una pausa voluntaria en mantenimiento alargan la duración, sin estropear nada.</p><p style="margin:0"><strong>La ralentización al final.</strong> Al perder peso gastas un poco menos, y la misma ingesta da un déficit menor. Hay que ajustar el objetivo por el camino.</p>
+      </div>
+
+      <div class="appel-contexte">
+        <div><strong>Un ritmo, y después una medición</strong><p>En Basal eliges tu objetivo y tu ritmo; la aplicación calcula tus calorías y luego las corrige cada semana con tus pesajes reales. Gratis, sin publicidad y sin cuenta. El detalle está en la página <a href="/es/metodo.html#objectif">Método</a>.</p></div>
+        <a class="bouton vif" href="/es/#download">Descargar</a>
+      </div>
+
+      <h2>Fuentes</h2>
+      <ol class="sources"><li>Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. <i>Journal of the International Society of Sports Nutrition</i>, 2014; 11: 20.</li><li>Hall KD et al. Quantification of the effect of energy imbalance on bodyweight. <i>The Lancet</i>, 2011; 378: 826-837.</li></ol>
+    </div>
+  </div>
+
+  <aside class="note-page">
+    <p>Esta herramienta es informativa. Basal no es un dispositivo médico y no sustituye el consejo de un profesional sanitario.</p>
+  </aside>
+</main>
+
+<script>
+// Perte géométrique : chaque semaine, rythme × poids du moment. Exemples épinglés : 80/10 → 27/18/14 ; 70/5 → 15/10/8 ; 90/20 → 51/34/26.
+(function () {
+  var val = function (id) { var v = document.getElementById(id).value.replace(',', '.'); return v === '' ? null : +v; };
+  var ecrire = function (id, t) { document.getElementById(id).textContent = t; };
+  var dec = function (x) { return x.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+
+  function calculer() {
+    var poids = val('poids'), perte = val('perte'), r = +document.getElementById('rythme').value;
+    var sortie = document.getElementById('sortie'), message = document.getElementById('message');
+    if (poids === null || perte === null || poids < 35 || poids > 300 || perte < 1 || perte >= poids - 30) {
+      ecrire('total', '—'); sortie.hidden = true; message.hidden = false;
+      message.textContent = poids === null || perte === null
+        ? 'Indica tu peso y los kilos a perder para ver el resultado.'
+        : 'Revisa los valores: peso de 35 a 300 kg, al menos 1 kg a perder y un peso final por encima de 30 kg.';
+      return;
+    }
+    var cible = poids - perte, x = poids, n = 0;
+    while (x > cible + 1e-9) { x -= x * r; n++; }
+    message.hidden = true; sortie.hidden = false;
+    ecrire('total', String(n));
+    ecrire('s-mois', dec(n / 4.345) + ' meses');
+    ecrire('s-debut', dec(poids * r) + ' kg');
+  }
+  document.getElementById('calc').addEventListener('input', calculer);
+  document.getElementById('calc').addEventListener('change', calculer);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "¿Cuánto tiempo se tarda en perder peso? El cálculo según tu ritmo",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "url": "https://basal-app.fr/es/cuanto-tiempo-para-perder-peso.html",
+  "inLanguage": "es",
+  "description": "¿Cuánto se tarda en perder 5, 10 o 20 kg? Calculadora gratuita al 0,5 %, 0,75 % o 1 % del peso por semana, con el cálculo y ejemplos. No se envía nada.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "publisher": {
+    "@id": "https://basal-app.fr/#organisation"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://basal-app.fr/es/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculadoras",
+      "item": "https://basal-app.fr/es/calculadoras/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cuánto tiempo para perder peso",
+      "item": "https://basal-app.fr/es/cuanto-tiempo-para-perder-peso.html"
+    }
+  ]
+}
+</script>
