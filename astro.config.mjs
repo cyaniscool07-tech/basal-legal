@@ -14,5 +14,7 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Sans ça, le serveur de dev sert une version CommonJS de react-dom/client et l'hydratation échoue.
+    optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime'] },
   },
 });

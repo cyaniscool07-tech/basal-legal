@@ -13,7 +13,7 @@ type Lien = { href: string; nom: string; courant?: string };
 type Langue = { code: string; nom: string; href: string; actif: boolean };
 
 export default function EnteteMenu(props: {
-  liens: Lien[]; langues: Langue[]; langueActuelle: string; t: { menu: string; langue: string; theme: string; dl: string; dlHref: string; ouvrir: string };
+  liens: Lien[]; langues: Langue[]; langueActuelle: string; t: { menu: string; langue: string; theme: string; dl: string; dlHref: string; ouvrir: string; fermer: string };
   menu: boolean;
 }) {
   const { liens, langues, langueActuelle, t, menu } = props;
@@ -66,7 +66,7 @@ export default function EnteteMenu(props: {
           <SheetTrigger asChild>
             <Button variant="outline" size="icon-lg" className="size-11 md:hidden" aria-label={t.ouvrir}><Menu /></Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[85vw] max-w-sm">
+          <SheetContent side="right" className="w-[85vw] max-w-sm" closeLabel={t.fermer}>
             <SheetHeader><SheetTitle>{t.menu}</SheetTitle></SheetHeader>
             <nav aria-label={t.menu} className="flex flex-col gap-1 px-4">
               {liens.map((l) => (

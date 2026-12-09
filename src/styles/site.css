@@ -6,7 +6,7 @@
   /* Pont vers les jetons shadcn (src/styles/global.css), refonte du 09/12 : plus d'Inter ni de serif. */
   --papier: var(--background); --surface: var(--card); --surface-2: var(--secondary); --encre: var(--foreground);
   --texte-2: var(--muted-foreground); --trait: var(--border);
-  --nuit: var(--background); --nuit-texte: var(--foreground); --nuit-texte-2: var(--muted-foreground);
+  --nuit: var(--secondary); --nuit-texte: var(--foreground); --nuit-texte-2: var(--muted-foreground);
   --ombre: 0 1px 2px rgb(20 17 15 / 0.06);
   --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --serif: var(--sans);
   --rayon: 12px; --rayon-s: 8px; --large: 1120px; --lecture: 66ch;
@@ -46,13 +46,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .bouton.fantome:hover { background: var(--muted); }
 
 /* Bandeau sombre de l'accueil */
-.nuit { background: var(--nuit); color: var(--nuit-texte); position: relative; overflow: hidden; border-bottom: 1px solid var(--trait); }
-.nuit .surtitre { color: #fb923c; }
+.nuit { background: var(--background); color: var(--nuit-texte); position: relative; overflow: hidden; border-bottom: 1px solid var(--trait); }
+.nuit .surtitre { color: var(--brand); }
 
 .nuit .discret { color: var(--nuit-texte-2); }
 .note-stores { font-size: 0.9rem; color: var(--nuit-texte); margin: 16px 0 0; }
-.note-stores span { color: #fb923c; }
-.note-stores a { color: #fb923c; }
+.note-stores span { color: var(--brand); }
+.note-stores a { color: var(--brand); }
 .offre-stores { justify-content: center; margin-top: 32px; }
 .anneau-fond { position: absolute; right: -140px; top: -60px; width: 620px; height: auto; opacity: 0.16; pointer-events: none; }
 @media (max-width: 700px) { .anneau-fond { width: 260px; right: -70px; top: 12px; opacity: 0.12; } }
@@ -63,17 +63,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .stores img { height: 44px; width: auto; }
 .ecrans { display: flex; gap: 16px; justify-content: center; align-items: flex-end; align-self: center; }
-.ecrans img { width: 31%; min-width: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.5); border: 1px solid rgb(255 255 255 / 0.08); border-bottom: 0; }
-.faits { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgb(255 255 255 / 0.1); margin-top: 0; }
-.faits div { padding: 22px 20px 26px; border-left: 1px solid rgb(255 255 255 / 0.1); }
-.faits div:first-child { border-left: 0; padding-left: 0; }
-.faits b { display: block; font: 600 2.2rem/1 var(--sans); color: var(--nuit-texte); }
-.faits span { font-size: 0.88rem; color: var(--nuit-texte-2); }
+.ecrans img { width: 31%; min-width: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.5); border: 1px solid var(--trait); border-bottom: 0; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 36px; }
-  .faits { grid-template-columns: repeat(2, 1fr); }
-  .faits div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .faits div:nth-child(n+3) { border-top: 1px solid rgb(255 255 255 / 0.1); }
 }
 
 /* Sections */
@@ -244,7 +236,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 /* Résultat flottant des calculateurs (créé par /site.js), sur mobile uniquement. */
 .resultat-flottant { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; min-height: 52px; padding: 0 18px; border: 1px solid rgb(255 255 255 / 0.14); border-radius: var(--radius); background: var(--nuit); color: var(--nuit-texte); font: 500 1rem/1 var(--sans); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); cursor: pointer; }
-.resultat-flottant::after { content: "  ↓"; color: #fb923c; }
+.resultat-flottant::after { content: "  ↓"; color: var(--brand); }
 .resultat-flottant[hidden] { display: none; }
 @media (min-width: 861px) { .resultat-flottant { display: none; } }
 .corps figure { margin: 28px 0; }
@@ -348,10 +340,10 @@ td.n, th.n { text-align: right; }
 .segment input:checked + label { background: var(--encre); color: var(--papier); }
 .segment input:focus-visible + label { outline: 3px solid var(--brand-vif); outline-offset: 1px; }
 .carte.resultat { background: var(--nuit); color: var(--nuit-texte); border: 0; }
-.carte.resultat .surtitre { color: #fb923c; }
+.carte.resultat .surtitre { color: var(--brand); }
 .grand { font: 600 clamp(3.2rem, 7vw, 4.6rem)/1 var(--sans); font-variant-numeric: tabular-nums; }
 .grand small { font: 500 1rem/1 var(--sans); color: var(--nuit-texte-2); margin-left: 6px; }
-.carte.resultat .sous { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgb(255 255 255 / 0.1); border-radius: var(--rayon-s); overflow: hidden; margin: 26px 0 18px; }
+.carte.resultat .sous { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--trait); border-radius: var(--rayon-s); overflow: hidden; margin: 26px 0 18px; }
 .carte.resultat .sous div { background: var(--nuit); padding: 14px 0; }
 .carte.resultat .sous div + div { padding-left: 16px; }
 .carte.resultat .sous b { display: block; font: 600 1.7rem/1.1 var(--sans); }
@@ -360,11 +352,11 @@ td.n, th.n { text-align: right; }
 .formule code { font: 500 0.92rem/1.6 ui-monospace, "Cascadia Mono", Menlo, monospace; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
 /* Lignes de résultat (calculateurs de dépense et de macros) dans la carte sombre. */
 .carte.resultat .ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; }
-.carte.resultat .ligne + .ligne { border-top: 1px solid rgb(255 255 255 / 0.1); }
+.carte.resultat .ligne + .ligne { border-top: 1px solid var(--trait); }
 .carte.resultat .ligne span { font-size: 0.92rem; color: var(--nuit-texte-2); }
 .carte.resultat .ligne b { font: 600 1.7rem/1.1 var(--sans); font-variant-numeric: tabular-nums; color: var(--nuit-texte); white-space: nowrap; }
 .carte.resultat .vide { color: var(--nuit-texte-2); }
-.carte.resultat .note { background: rgb(255 255 255 / 0.06); color: var(--nuit-texte-2); }
+.carte.resultat .note { background: var(--muted); color: var(--nuit-texte-2); }
 @media (max-width: 860px) { .outil { grid-template-columns: 1fr; } .champs { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -402,7 +394,7 @@ td.n, th.n { text-align: right; }
 code { font: 500 0.92em/1.5 ui-monospace, "Cascadia Mono", Menlo, monospace; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }
 .appel .appel-t { font: 600 1.6rem/1.2 var(--sans); margin: 0 0 6px; color: var(--nuit-texte); }
 .appel p { color: var(--nuit-texte-2); margin: 0; }
-.appel a { color: #fb923c; }
+.appel a { color: var(--brand); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
 .cta .store-badge { display: inline-flex; }
 .cta .store-badge:hover { opacity: 0.85; }
@@ -429,7 +421,7 @@ code { font: 500 0.92em/1.5 ui-monospace, "Cascadia Mono", Menlo, monospace; bac
 .resultat .ligne.total { background: color-mix(in srgb, var(--brand-vif) 10%, var(--surface)); }
 .resultat .ligne.total b { font-size: 2.2rem; color: var(--brand); }
 .carte.resultat .ligne.total { background: none; }
-.carte.resultat .ligne.total b { font-size: 2.6rem; color: #fb923c; }
+.carte.resultat .ligne.total b { font-size: 2.6rem; color: var(--brand); }
 .resultat .vide { padding: 14px 18px; }
 
 /* Notes propres à une page, reprises de son ancien pied de page */
@@ -445,7 +437,7 @@ code { font: 500 0.92em/1.5 ui-monospace, "Cascadia Mono", Menlo, monospace; bac
 .appel-contexte .stores { justify-content: flex-end; }
 .recette-corps .appel-contexte { grid-template-columns: 1fr; }
 .recette-corps .appel-contexte .stores { justify-content: flex-start; }
-.appel-contexte a { color: #fb923c; }
+.appel-contexte a { color: var(--brand); }
 .hub-repas { margin-top: 48px; }
 .hub-repas h2 { scroll-margin-top: 150px; }
 /* Raccourcis du hub des recettes : collés sous la barre sur ordinateur, défilables au doigt sur mobile. */
@@ -523,3 +515,9 @@ b, strong { font-weight: 500; }
 .nuit { border-bottom: 1px solid var(--trait); }
 @media (max-width: 860px) { .hero { padding-top: 48px; gap: 32px; } }
 .hub-raccourcis a { min-height: 44px; }
+
+/* Passe anti-bug du 09/12 */
+/* Mots longs (allemand) : la grotesque grasse est plus large que l'ancienne serif, les titres débordaient à 375 px. */
+h1, h2, h3 { hyphens: auto; overflow-wrap: break-word; }
+/* Cible tactile du dépliant « Comparer avec la formule » (23 px). */
+.champ > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }

@@ -34,8 +34,6 @@ const equivalents = Object.fromEntries([...tete.matchAll(/hreflang="(fr|en|es|de
 // Thème clair/sombre : choix enregistré, sinon réglage de l'appareil ; appliqué avant l'affichage (pas de flash).
 (function () { var d = document.documentElement, t; try { t = localStorage.getItem('theme'); } catch (e) {}
   d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.theme')) return;
-    d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', d.dataset.theme); } catch (e) {} });
 })();
 </script>
 <script is:inline src="/site.js" defer></script>
