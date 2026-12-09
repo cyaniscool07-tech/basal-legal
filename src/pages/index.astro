@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import tete from '../contenus/index.tete.html?raw';
+import { BorderBeam } from '../components/ui/border-beam';
 import corps from '../contenus/index.html?raw';
 ---
-<Base lang="fr" tete={tete} corps={corps} />
+<Base lang="fr" tete={tete} corps={corps} coupe="<!--ilot-->"><BorderBeam client:visible size={90} duration={9} colorFrom="#f97316" colorTo="#fb923c" /></Base>

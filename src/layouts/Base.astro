@@ -14,8 +14,11 @@ interface Props {
   menu?: boolean;
   /** Faux sur compte.html : le lien de réinitialisation porte un jeton, et la page a sa CSP. */
   mesure?: boolean;
+  /** Bloc du corps remplacé par le contenu passé en slot (îlot React, refonte du 09/12). */
+  coupe?: string;
 }
-const { lang = 'fr', tete, corps, autreLangue, menu, mesure = true } = Astro.props;
+const { lang = 'fr', tete, corps, autreLangue, menu, mesure = true, coupe } = Astro.props;
+const [avant, apres] = coupe && corps.includes(coupe) ? [corps.slice(0, corps.indexOf(coupe)), corps.slice(corps.indexOf(coupe) + coupe.length)] : [corps, ''];
 // Traductions de la page, lues dans ses hreflang : le sélecteur de langue mène à la même page.
 const equivalents = Object.fromEntries([...tete.matchAll(/hreflang="(fr|en|es|de)" href="https:\/\/basal-app\.fr([^"]*)"/g)].map((m) => [m[1], m[2]]));
 ---
@@ -41,7 +44,9 @@ const equivalents = Object.fromEntries([...tete.matchAll(/hreflang="(fr|en|es|de
 <body>
 <a class="evitement" href="#contenu">{{ fr: 'Aller au contenu', en: 'Skip to content', es: 'Ir al contenido', de: 'Zum Inhalt' }[lang]}</a>
 <Entete lang={lang} autreLangue={autreLangue} equivalents={equivalents} menu={menu} />
-<Fragment set:html={corps} />
+<Fragment set:html={avant} />
+{apres && <slot />}
+<Fragment set:html={apres} />
 {menu !== false && <Pied lang={lang} />}
 </body>
 </html>
