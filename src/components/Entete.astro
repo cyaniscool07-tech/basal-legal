@@ -1,5 +1,6 @@
 ---
 import { existe, RUBRIQUES } from '../donnees/routes';
+import EnteteMenu from './EnteteMenu';
 // Barre du haut, commune à toutes les pages. Recopiée dans recipePages.gen.test.ts (calorie-tracker)
 // pour les pages recettes : la modifier aux deux endroits.
 interface Props {
@@ -51,27 +52,20 @@ const liens: string[][] = RUBRIQUES.flatMap((r) => {
   if (r.cle === 'calculateurs' && !fr) return [[...calculateurSeul[lang as 'en']]];
   return [];
 });
+const textes = {
+  menu: extra ? t!.menu : fr ? 'Menu principal' : 'Main menu',
+  langue: libelleLangue,
+  theme: extra ? t!.theme : fr ? 'Basculer entre mode clair et mode sombre' : 'Switch between light and dark mode',
+  dl: extra ? t!.dl : fr ? 'Télécharger' : 'Download',
+  dlHref: fr ? '/#telecharger' : `/${lang}/#download`,
+  ouvrir: { fr: 'Ouvrir le menu', en: 'Open menu', es: 'Abrir el menú', de: 'Menü öffnen' }[lang],
+};
 ---
 <header class="barre">
   <div class="wrap barre-in">
     <a class="logo" href={fr ? '/' : `/${lang}/`} aria-label={extra ? t!.accueil : fr ? 'Basal, accueil' : 'Basal, home'}><img src="/img/basi-logo.png" width="28" height="28" alt="" style="display:block">Basal</a>
-    {menu && (
-      <nav aria-label={extra ? t!.menu : fr ? 'Menu principal' : 'Main menu'}>
-        {liens.map(([href, nom]) => <a href={href} aria-current={courant(href)}>{nom}</a>)}
-      </nav>
-    )}
-    <details class="langues">
-      <summary aria-label={`${libelleLangue} : ${LANGUES.find(([c]) => c === lang)![1]}`}>
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></g></svg>
-        <span aria-hidden="true">{lang.toUpperCase()}</span>
-      </summary>
-      <ul>
-        {LANGUES.map(([code, nom, accueil]) => (
-          <li><a href={versLangue(code, accueil)} hreflang={code} lang={code} aria-current={code === lang ? 'true' : undefined}>{nom}<span aria-hidden="true">{code.toUpperCase()}</span></a></li>
-        ))}
-      </ul>
-    </details>
-    <button type="button" class="theme" aria-label={extra ? t!.theme : fr ? 'Basculer entre mode clair et mode sombre' : 'Switch between light and dark mode'}><svg class="lune" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="soleil" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
-    {menu && <a class="bouton" href={fr ? '/#telecharger' : `/${lang}/#download`}>{extra ? t!.dl : fr ? 'Télécharger' : 'Download'}</a>}
+    <EnteteMenu client:load menu={menu} t={textes} langueActuelle={lang.toUpperCase()}
+      liens={liens.map(([href, nom]) => ({ href, nom, courant: courant(href) }))}
+      langues={LANGUES.map(([code, nom, accueil]) => ({ code, nom, href: versLangue(code, accueil), actif: code === lang }))} />
   </div>
 </header>

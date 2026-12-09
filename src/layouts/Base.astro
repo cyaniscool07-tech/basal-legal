@@ -4,6 +4,7 @@
 // tel quel de l'ancien site (src/contenus/).
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
+import '../styles/global.css';
 
 interface Props {
   lang?: 'fr' | 'en' | 'es' | 'de';
@@ -26,8 +27,6 @@ const equivalents = Object.fromEntries([...tete.matchAll(/hreflang="(fr|en|es|de
 <Fragment set:html={tete} />
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="theme-color" content="#12100E">
-<link rel="preload" href="/polices/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
 <script is:inline>
 // Thème clair/sombre : choix enregistré, sinon réglage de l'appareil ; appliqué avant l'affichage (pas de flash).
 (function () { var d = document.documentElement, t; try { t = localStorage.getItem('theme'); } catch (e) {}
