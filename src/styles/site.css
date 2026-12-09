@@ -62,7 +62,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero .chapeau strong { color: var(--nuit-texte); font-weight: 500; }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .stores img { height: 44px; width: auto; }
-.ecrans { display: flex; gap: 16px; justify-content: center; align-items: flex-end; align-self: end; }
+.ecrans { display: flex; gap: 16px; justify-content: center; align-items: flex-end; align-self: center; }
 .ecrans img { width: 31%; min-width: 0; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.5); border: 1px solid rgb(255 255 255 / 0.08); border-bottom: 0; }
 .faits { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgb(255 255 255 / 0.1); margin-top: 0; }
 .faits div { padding: 22px 20px 26px; border-left: 1px solid rgb(255 255 255 / 0.1); }
