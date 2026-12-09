@@ -5,7 +5,7 @@
   if (liste && corps) {
     var plie = document.createElement('details');
     plie.className = 'sommaire-mobile';
-    plie.innerHTML = '<summary>Sommaire</summary>';
+    plie.innerHTML = '<summary>' + ({ en: 'Contents', es: 'Índice', de: 'Inhalt' }[document.documentElement.lang] || 'Sommaire') + '</summary>';
     plie.appendChild(liste.cloneNode(true));
     plie.addEventListener('click', function (e) { if (e.target.closest('a')) plie.open = false; });
     corps.insertBefore(plie, corps.firstChild);

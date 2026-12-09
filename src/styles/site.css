@@ -31,7 +31,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .wrap { max-width: var(--large); margin: 0 auto; padding: 0 20px; }
 .evitement { position: absolute; left: 12px; top: -60px; background: var(--encre); color: var(--papier); padding: 10px 14px; border-radius: 8px; z-index: 50; }
 .evitement:focus { top: 12px; }
-.surtitre { font: 500 var(--t-xs)/1.35 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--brand); margin: 0 0 14px; }
+.surtitre { font: 600 var(--t-s)/1.35 var(--sans); color: var(--texte-2); margin: 0 0 12px; }
 .discret { color: var(--texte-2); }
 
 /* Barre du haut : composants shadcn (EnteteMenu.tsx) ; ici seulement le conteneur. */
@@ -47,7 +47,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Bandeau sombre de l'accueil */
 .nuit { background: var(--background); color: var(--nuit-texte); position: relative; overflow: hidden; border-bottom: 1px solid var(--trait); }
-.nuit .surtitre { color: var(--brand); }
 
 .nuit .discret { color: var(--nuit-texte-2); }
 .note-stores { font-size: 0.9rem; color: var(--nuit-texte); margin: 16px 0 0; }
@@ -73,62 +72,40 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .section + .section { border-top: 1px solid var(--trait); }
 .section-tete { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 48px; }
 .section-tete p { color: var(--texte-2); margin: 0; max-width: 36em; }
-/* Avis des stores (accueil) : bandeau compact qui défile lentement ; tous les avis écrits, verbatim, datés,
-   avec leur provenance (art. L111-7-2 C. conso). La piste contient deux fois la liste pour boucler sans saut. */
-.section-avis { padding: 48px 0 40px; }
-.avis-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: 22px; }
-.avis-tete .surtitre { margin: 0; }
-.avis-notes { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; color: var(--encre); font-size: 0.92rem; }
-.avis-notes b { font: 600 1.5rem/1 var(--sans); margin-right: 3px; }
+/* Avis des stores (accueil) : grille fixe (refonte du 09/12, plus de défilement) ; tous les avis écrits,
+   verbatim, datés, avec leur provenance (art. L111-7-2 C. conso). */
+.section-avis { padding: 72px 0 64px; }
+.avis-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; margin-bottom: 28px; }
+.avis-notes { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; color: var(--encre); font-size: 0.95rem; }
+.avis-notes b { font: 650 2rem/1 var(--sans); letter-spacing: -0.02em; margin-right: 4px; }
 .avis-notes i { font-style: normal; color: var(--brand); margin-right: 6px; }
-.avis-pause { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font: 500 0.85rem/1 var(--sans); color: var(--encre); background: transparent; border: 1px solid var(--trait); border-radius: var(--radius); padding: 0 16px; cursor: pointer; }
-.avis-pause::before { content: "❚❚" / ""; font-size: 0.7rem; letter-spacing: -1px; }
-.avis-pause[aria-pressed="true"]::before { content: "▶" / ""; font-size: 0.75rem; }
-.avis-pause:hover { background: var(--surface-2); }
-/* Bande : coupée à l'horizontale seulement, pour qu'une carte dépliée déborde vers le bas sans pousser la page.
-   Les fondus des bords sont des calques (un masque couperait aussi le débordement). */
-.avis-bande { position: relative; height: 184px; overflow-x: clip; overflow-y: visible; }
-.avis-bande::before, .avis-bande::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6%; z-index: 3; pointer-events: none; }
-.avis-bande::before { left: 0; background: linear-gradient(90deg, var(--papier), transparent); }
-.avis-bande::after { right: 0; background: linear-gradient(270deg, var(--papier), transparent); }
-.avis-piste { display: flex; align-items: flex-start; gap: 14px; width: max-content; animation: avis-defile 90s linear infinite; }
-.avis-bande:hover .avis-piste, .avis-bande:focus-within .avis-piste, .avis-bande.en-pause .avis-piste { animation-play-state: paused; }
-@keyframes avis-defile { to { transform: translateX(calc(-50% - 7px)); } }
-.avis-carte { position: relative; flex: none; display: flex; flex-direction: column; width: 300px; height: 184px; margin: 0; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 16px 18px; }
-.avis-carte:hover, .avis-carte:focus { height: auto; min-height: 184px; z-index: 2; box-shadow: var(--ombre); border-color: var(--encre); }
-.avis-etoiles { color: var(--brand); letter-spacing: 2px; margin: 0 0 8px; font-size: 0.85rem; }
-.avis-carte blockquote { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.5; }
+.avis-bande { max-width: var(--large); margin: 0 auto; padding: 0 20px; }
+.avis-piste { columns: 3 260px; column-gap: 14px; }
+.avis-carte { display: flex; flex-direction: column; break-inside: avoid; margin: 0 0 14px; padding: 20px; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); }
+.avis-etoiles { color: var(--brand); letter-spacing: 2px; margin: 0 0 10px; font-size: 0.85rem; }
+.avis-carte blockquote { margin: 0 0 14px; font-size: 0.95rem; line-height: 1.55; }
 .avis-carte blockquote p { margin: 0; }
-/* Cartes à 4 lignes ; l'avis complet s'affiche au survol ou au focus (le texte entier reste dans la page). */
-.avis-carte blockquote p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.avis-carte:hover blockquote p, .avis-carte:focus blockquote p { -webkit-line-clamp: unset; }
-.avis-carte:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.avis-carte figcaption { margin-top: auto; font-size: 0.78rem; color: var(--texte-2); }
-.avis-mention { font-size: 0.78rem; color: var(--texte-2); max-width: 80ch; margin: 18px 0 0; }
-@media (max-width: 860px) {
-  .avis-notes { order: 2; flex-basis: 100%; flex-direction: column; gap: 4px; }
-  .avis-carte { width: 260px; }
-}
-/* Animations réduites : bande fixe qu'on fait défiler soi-même, sans la copie. */
-@media (prefers-reduced-motion: reduce) {
-  .avis-bande { overflow-x: auto; height: auto; }
-  .avis-bande::before, .avis-bande::after { display: none; }
-  .avis-carte { height: auto; }
-  .avis-carte blockquote p { -webkit-line-clamp: unset; }
-  .avis-piste { animation: none; }
-  .avis-carte[aria-hidden="true"], .avis-pause { display: none; }
-}
+.avis-carte figcaption { font-size: 0.8rem; color: var(--texte-2); }
+.avis-mention { font-size: 0.8rem; color: var(--texte-2); max-width: 80ch; margin: 18px 0 0; }
 @media (max-width: 760px) { .section { padding: 72px 0; } .section-tete { grid-template-columns: 1fr; gap: 14px; } }
 
-.piliers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; border-top: 1px solid var(--trait); }
-.pilier { padding: 24px 0 0; display: flex; flex-direction: column; gap: 8px; }
-.pilier h3 { font-size: 18px; font-weight: 650; }
-.pilier p { color: var(--texte-2); font-size: var(--t-carte); margin: 0; flex: 1; }
-.pilier a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: var(--t-s); text-decoration: none; }
-.pilier a::after { content: "\00a0→"; }
+.piliers { display: grid; gap: 72px; }
+.pilier { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; max-width: 880px; margin-inline: auto; width: 100%; }
+.pilier:nth-child(even) { grid-template-columns: 260px 1fr; }
+.pilier:nth-child(even) img { order: -1; }
+.pilier-texte { display: flex; flex-direction: column; gap: 10px; }
+.pilier h3 { font-size: var(--t-h2); font-weight: 650; letter-spacing: -0.02em; }
+.pilier p { color: var(--texte-2); font-size: var(--t-m); margin: 0; max-width: 34em; }
+.pilier a { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: var(--t-s); text-decoration: none; }
+.pilier a::after { content: " →"; }
 .pilier a:hover { text-decoration: underline; }
-@media (max-width: 980px) { .piliers { grid-template-columns: repeat(2, 1fr); gap: 8px 24px; } }
-@media (max-width: 560px) { .piliers { grid-template-columns: 1fr; } .pilier + .pilier { border-top: 1px solid var(--trait); } }
+.pilier img { width: 100%; border-radius: 28px; border: 1px solid var(--trait); }
+@media (max-width: 760px) {
+  .piliers { gap: 56px; }
+  .pilier, .pilier:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+  .pilier:nth-child(even) img { order: 0; }
+  .pilier img { width: 62%; justify-self: center; }
+}
 
 .deux { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
 @media (max-width: 860px) { .deux { grid-template-columns: 1fr; gap: 32px; } }
@@ -171,7 +148,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* Pied de page */
 .pied { border-top: 1px solid var(--trait); margin-top: 88px; padding: 56px 0 40px; font-size: 0.92rem; color: var(--texte-2); }
 .pied-grille { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px; }
-.pied h2 { font: 500 0.78rem/1 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--encre); margin-bottom: 14px; }
+.pied h2 { font: 600 0.9rem/1 var(--sans); color: var(--encre); margin-bottom: 14px; }
 .pied ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pied a { color: var(--texte-2); text-decoration: none; }
 .pied a:hover { color: var(--encre); text-decoration: underline; }
@@ -258,7 +235,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 caption { text-align: left; font-weight: 500; font-size: 0.92rem; padding-bottom: 10px; }
 th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--trait); }
-th { font-weight: 500; font-size: 0.82rem; color: var(--texte-2); text-transform: uppercase; letter-spacing: 0.05em; }
+th { font-weight: 500; font-size: 0.82rem; color: var(--texte-2); }
 td.n, th.n { text-align: right; }
 @media (max-width: 600px) {
   table { font-size: 0.88rem; }
@@ -340,7 +317,6 @@ td.n, th.n { text-align: right; }
 .segment input:checked + label { background: var(--encre); color: var(--papier); }
 .segment input:focus-visible + label { outline: 3px solid var(--brand-vif); outline-offset: 1px; }
 .carte.resultat { background: var(--nuit); color: var(--nuit-texte); border: 0; }
-.carte.resultat .surtitre { color: var(--brand); }
 .grand { font: 600 clamp(3.2rem, 7vw, 4.6rem)/1 var(--sans); font-variant-numeric: tabular-nums; }
 .grand small { font: 500 1rem/1 var(--sans); color: var(--nuit-texte-2); margin-left: 6px; }
 .carte.resultat .sous { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--trait); border-radius: var(--rayon-s); overflow: hidden; margin: 26px 0 18px; }
@@ -509,7 +485,6 @@ b, strong { font-weight: 500; }
 .hero .stores { justify-content: center; }
 .ecrans { width: 100%; max-width: 760px; }
 .ecrans img:nth-child(2) { width: 36%; }
-.avis-pause { min-height: 44px; border-radius: var(--radius); }
 .pied .pied-faq-tout { display: inline-flex; align-items: center; min-height: 44px; }
 .ecrans img { border-radius: 28px 28px 0 0; box-shadow: none; border: 1px solid var(--trait); border-bottom: 0; }
 .nuit { border-bottom: 1px solid var(--trait); }
@@ -521,3 +496,15 @@ b, strong { font-weight: 500; }
 h1, h2, h3 { hyphens: auto; overflow-wrap: break-word; }
 /* Cible tactile du dépliant « Comparer avec la formule » (23 px). */
 .champ > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+/* Avis sur mobile : rangée à balayer (sans défilement automatique) au lieu de 7 cartes empilées. */
+@media (max-width: 760px) {
+  .avis-bande { padding: 0; }
+  .avis-piste { columns: auto; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 8px; scroll-padding: 0 20px; scrollbar-width: none; align-items: flex-start; }
+  .avis-carte { flex: 0 0 82%; scroll-snap-align: start; margin: 0; }
+  .avis-mention { padding: 0 20px; }
+}
+/* Hero sur petit écran : un seul téléphone, lisible, au lieu de trois vignettes. */
+@media (max-width: 560px) {
+  .ecrans img:not(:nth-child(2)) { display: none; }
+  .ecrans img:nth-child(2) { width: 64%; }
+}

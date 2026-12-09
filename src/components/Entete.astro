@@ -65,7 +65,7 @@ const textes = {
 <header class="barre">
   <div class="wrap barre-in">
     <a class="logo" href={fr ? '/' : `/${lang}/`} aria-label={extra ? t!.accueil : fr ? 'Basal, accueil' : 'Basal, home'}><img src="/img/basi-logo.png" width="28" height="28" alt="" style="display:block">Basal</a>
-    <EnteteMenu client:load menu={menu} t={textes} langueActuelle={lang.toUpperCase()}
+    <EnteteMenu client:idle menu={menu} t={textes} langueActuelle={lang.toUpperCase()}
       liens={liens.map(([href, nom]) => ({ href, nom, courant: courant(href) }))}
       langues={LANGUES.map(([code, nom, accueil]) => ({ code, nom, href: versLangue(code, accueil), actif: code === lang }))} />
   </div>
